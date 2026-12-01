@@ -13,11 +13,10 @@ public class Estoque {
         return null;
     }
 
-    public boolean CadastrarProduto(int codigo, String nome, double custo, String fornecedor, String categoria, int estoqueMinimo, int diasVencimento){
+    public boolean CadastrarProduto(int codigo, String nome, double custo, String fornecedor, String categoria, int estoqueMinimo, int diasVencimento) throws RecadastroException{
         
         if(this.getProdutoCadastrado(codigo) != null){
-            System.out.println("Item ja cadastrado");
-            return false;
+            throw new RecadastroException("Item ja cadastrado");
         }
 
         if(diasVencimento > 0){
@@ -33,13 +32,15 @@ public class Estoque {
         Produto ItemEmAjuste = this.getProdutoCadastrado(codigo);
         
         if(ItemEmAjuste == null){
-            System.out.println("Erro, produto não encontrado");
-            return false;
+            throw new ProdutoNotFoundException("Erro, produto não encontrado");
         }
-        if(ItemEmAjuste.isPrecoValido(ajuste) == true){
-            ItemEmAjuste.setPrecoUnitario(ajuste);
-            return true;
-        }else{
+
+        try{
+            if(ItemEmAjuste.isPrecoValido(ajuste) == true){
+                ItemEmAjuste.setPrecoUnitario(ajuste);
+                return true;
+            }
+        }catch(PrecoInvalidoException e){
             System.out.println("Erro, preco invalido");
         }
         return false;
@@ -50,15 +51,17 @@ public class Estoque {
         Produto ItemEmAjuste = this.getProdutoCadastrado(codigo);
         
         if(ItemEmAjuste == null){
-            System.out.println("Erro, produto não encontrado");
-            return false;
+            throw new ProdutoNotFoundException("Erro, produto não encontrado");
         }
-        if(ItemEmAjuste.isQuantidadeValida(adicao) == true){
-            ItemEmAjuste.setQuantidade(adicao);
-            return true;
-        }else{
+
+        try{
+            if(ItemEmAjuste.isQuantidadeValida(adicao) == true){
+                ItemEmAjuste.setQuantidade(adicao);
+                return true;
+            }            
+        }catch(QuantidadeInvalidaException e){
             System.out.println("Erro, quantidade invalida");
-        }
+        } 
         return false;
     }
 

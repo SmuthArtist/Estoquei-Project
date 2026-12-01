@@ -54,16 +54,16 @@ public class Produto {
 
     //Checagems
     public boolean isPrecoValido(double ofertaPreco){
-        if(ofertaPreco > custo){
-            return true;
+        if(ofertaPreco <= custo){
+            throw new PrecoInvalidoException("Preco invalido");
         }
-        return false;
+        return true;
     }
     public boolean isQuantidadeValida(int adicao){
-        if(quantidade + adicao > estoqueMinimo){
-            return true;
+        if((quantidade + adicao) <= estoqueMinimo){
+            throw new QuantidadeInvalidaException("Quantidade Invalida");
         }
-        return false;
+        return true;
     }
 
     //Setters
