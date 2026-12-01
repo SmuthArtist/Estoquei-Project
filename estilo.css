@@ -1,0 +1,97 @@
+/* Estilo light mode */
+.tela {
+    -coral: #ff746a;
+    -laranja: #ffb46c;
+    -ciano: #73e3f8;
+    -texto: #111111;
+    -borda: #777777;
+    -fx-background-color: white;
+    -fx-font-family: "Poppins";
+    -fx-font-size: 14px;
+}
+
+/* Cabeçalho */
+.cabecalho { -fx-background-color: -coral; -fx-padding: 18 32 18 32; }
+.titulo { -fx-text-fill: white; -fx-font-size: 30px; -fx-font-weight: bold; }
+.subtitulo { -fx-text-fill: white; -fx-font-size: 15px; }
+.bolha { -fx-fill: -ciano; }
+
+/* Blocos e textos */
+.conteudo { -fx-padding: 24 32 24 32; }
+.cartao {
+    -fx-background-color: white;
+    -fx-background-radius: 18;
+    -fx-border-color: #eeeeee;
+    -fx-border-radius: 18;
+    -fx-padding: 18;
+}
+.rotulo { -fx-text-fill: -texto; -fx-font-weight: bold; }
+.secao { -fx-text-fill: -texto; -fx-font-size: 18px; -fx-font-weight: bold; }
+.destaque { -fx-text-fill: -texto; -fx-font-size: 22px; -fx-font-weight: bold; }
+.legenda { -fx-text-fill: -texto; -fx-background-radius: 20; -fx-padding: 5 14 5 14; }
+.legenda-falta { -fx-background-color: #ffc2bd; }
+.legenda-baixo { -fx-background-color: #ffe0c2; }
+
+/* Botões */
+.tela .button {
+    -fx-background-radius: 30;
+    -fx-border-radius: 30;
+    -fx-padding: 10 26 10 26;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+.tela .button:hover { -fx-opacity: 0.85; }
+.tela .botao-primario { -fx-background-color: -coral; -fx-text-fill: white; }
+.tela .botao-secundario { -fx-background-color: -ciano; -fx-text-fill: -texto; }
+.tela .botao-contorno { -fx-background-color: white; -fx-border-color: -coral; -fx-text-fill: -texto; }
+.tela .button:focused { -fx-border-color: -texto; }
+
+/* Campos */
+.tela .text-field, .tela .combo-box {
+    -fx-background-color: white;
+    -fx-background-radius: 30;
+    -fx-border-color: -borda;
+    -fx-border-radius: 30;
+}
+.tela .text-field { -fx-padding: 9 18 9 18; }
+.tela .combo-box { -fx-padding: 3 10 3 10; }
+.tela .text-field:focused, .tela .combo-box:focused { -fx-border-color: -coral; }
+.combo-box-popup .list-cell:filled:hover,
+.combo-box-popup .list-cell:filled:selected {
+    -fx-background-color: #73e3f8;
+    -fx-text-fill: #111111;
+}
+
+/* Tabelas */
+.tela .table-view { -fx-background-color: white; -fx-border-color: #eeeeee; }
+.tela .table-view .column-header-background { -fx-background-color: -laranja; }
+.tela .table-view .column-header,
+.tela .table-view .filler { -fx-background-color: transparent; -fx-size: 40px; }
+.tela .table-view .column-header .label { -fx-text-fill: -texto; -fx-font-weight: bold; }
+.tela .table-row-cell {
+    -fx-background-color: white;
+    -fx-border-color: transparent transparent #eeeeee transparent;
+    -fx-cell-size: 38px;
+}
+.tela .table-row-cell .table-cell { -fx-text-fill: -texto; -fx-alignment: center-left; }
+.tela .table-row-cell.linha-falta { -fx-background-color: #ffc2bd; }
+.tela .table-row-cell.linha-baixo { -fx-background-color: #ffe0c2; }
+.tela .table-row-cell:filled:selected,
+.tela .table-row-cell.linha-falta:filled:selected,
+.tela .table-row-cell.linha-baixo:filled:selected { -fx-background-color: -ciano; }
+
+/* Abas */
+.tela .tab-pane .tab-header-background { -fx-background-color: white; }
+.tela .tab-pane .tab {
+    -fx-background-color: white;
+    -fx-background-radius: 20;
+    -fx-padding: 6 20 6 20;
+}
+.tela .tab-pane .tab:selected { -fx-background-color: -coral; }
+.tela .tab-pane .tab .tab-label { -fx-text-fill: -texto; }
+.tela .tab-pane .tab:selected .tab-label { -fx-text-fill: white; }
+.tela .tab-pane .focus-indicator { -fx-border-color: transparent; }
+
+/* Área de texto */
+.tela .text-area { -fx-background-color: #eeeeee; -fx-text-fill: -texto; }
+.tela .text-area .content { -fx-background-color: white; }
