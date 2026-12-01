@@ -4,7 +4,7 @@ import exception.EstoqueInsuficienteException;
 import model.Alertavel;
 import model.MovimentoEstoque;
 import model.Produto;
-import repository.Repositorio;
+import src.repository.Repositorio;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;

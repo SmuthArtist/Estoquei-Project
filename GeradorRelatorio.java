@@ -4,7 +4,7 @@ import model.Produto;
 import model.Venda;
 import model.preco.PoliticaDePreco;
 import model.preco.PrecoPromocional;
-import repository.Repositorio;
+import src.repository.Repositorio;
 
 import java.io.BufferedWriter;
 import java.io.File;

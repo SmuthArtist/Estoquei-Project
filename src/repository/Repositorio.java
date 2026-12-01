@@ -1,4 +1,4 @@
-package repository;
+package src.repository;
 
 import java.util.ArrayList;
 import java.util.List;
