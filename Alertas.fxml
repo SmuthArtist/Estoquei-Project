@@ -4,59 +4,63 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
-<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.control.Tooltip?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
-<?import javafx.scene.shape.Circle?>
+<?import javafx.scene.shape.SVGPath?>
 
-<BorderPane prefWidth="1280.0" prefHeight="800.0" styleClass="tela" stylesheets="@estilo.css"
-            xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
-            fx:controller="view.AlertasView">
-    <top>
-        <HBox alignment="CENTER_LEFT" spacing="16.0" styleClass="cabecalho">
+<StackPane prefWidth="1280.0" prefHeight="800.0" styleClass="tela, fundo" stylesheets="@estilo.css"
+           xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+           fx:controller="view.AlertasView">
+    <children>
+        <VBox styleClass="cartao-principal">
             <children>
-                <VBox>
+                <HBox alignment="CENTER_LEFT" styleClass="cabecalho">
                     <children>
-                        <Label styleClass="titulo" text="Alertas de estoque"/>
+                        <Label styleClass="titulo" text="Alertas"/>
+                        <Region HBox.hgrow="ALWAYS"/>
                         <Label styleClass="subtitulo" text="Produtos que precisam de reposição"/>
                     </children>
+                </HBox>
+                <VBox styleClass="conteudo" VBox.vgrow="ALWAYS">
+                    <children>
+                        <VBox styleClass="painel" VBox.vgrow="ALWAYS">
+                            <children>
+                                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                    <children>
+                                        <Label styleClass="rotulo" text="Alertas:"/>
+                                        <Label fx:id="lblTotal" styleClass="valor" text="0"/>
+                                        <Region HBox.hgrow="ALWAYS"/>
+                                        <SVGPath content="M20 4 L37 35 L3 35 Z M20 15 L20 25 M20 29.5 L20 30" styleClass="icone, icone-coral"/>
+                                        <Label styleClass="legenda, legenda-falta" text="Em falta"/>
+                                        <SVGPath content="M20 4 L37 35 L3 35 Z M20 15 L20 25 M20 29.5 L20 30" styleClass="icone, icone-laranja"/>
+                                        <Label styleClass="legenda, legenda-baixo" text="Abaixo do mínimo"/>
+                                        <Button onAction="#atualizar" styleClass="botao-icone">
+                            <graphic>
+                                <SVGPath content="M30 12 A14 14 0 1 0 32 20 M30 4 L30 12 L22 12" styleClass="icone, icone-coral"/>
+                            </graphic>
+                            <tooltip><Tooltip text="Atualizar"/></tooltip>
+                        </Button>
+                                    </children>
+                                </HBox>
+                                <TableView fx:id="tabela" VBox.vgrow="ALWAYS">
+                                    <columns>
+                                        <TableColumn fx:id="colCodigo" sortable="false" text="Código"/>
+                                        <TableColumn fx:id="colProduto" sortable="false" text="Produto"/>
+                                        <TableColumn fx:id="colEstoque" sortable="false" text="Estoque"/>
+                                        <TableColumn fx:id="colMinimo" sortable="false" text="Mínimo"/>
+                                        <TableColumn fx:id="colSituacao" sortable="false" text="Situação"/>
+                                    </columns>
+                                    <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/></columnResizePolicy>
+                                    <placeholder><Label text="Nenhum alerta"/></placeholder>
+                                </TableView>
+                            </children>
+                        </VBox>
+                    </children>
                 </VBox>
-                <Region HBox.hgrow="ALWAYS"/>
-                <Circle radius="10.0" styleClass="bolha"/>
-                <Circle radius="30.0" styleClass="bolha"/>
-                <Circle radius="18.0" styleClass="bolha"/>
-            </children>
-        </HBox>
-    </top>
-    <center>
-        <VBox spacing="16.0" styleClass="conteudo">
-            <children>
-                <HBox alignment="CENTER_LEFT" spacing="12.0">
-                    <children>
-                        <Label fx:id="lblTotal" styleClass="destaque" text="Alertas: 0"/>
-                        <Region HBox.hgrow="ALWAYS"/>
-                        <Label styleClass="legenda, legenda-falta" text="Em falta"/>
-                        <Label styleClass="legenda, legenda-baixo" text="Abaixo do mínimo"/>
-                    </children>
-                </HBox>
-                <TableView fx:id="tabela" VBox.vgrow="ALWAYS">
-                    <columns>
-                        <TableColumn fx:id="colCodigo" prefWidth="120.0" text="Código"/>
-                        <TableColumn fx:id="colProduto" prefWidth="400.0" text="Produto"/>
-                        <TableColumn fx:id="colEstoque" prefWidth="140.0" text="Estoque"/>
-                        <TableColumn fx:id="colMinimo" prefWidth="140.0" text="Mínimo"/>
-                        <TableColumn fx:id="colSituacao" prefWidth="220.0" text="Situação"/>
-                    </columns>
-                    <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/></columnResizePolicy>
-                    <placeholder><Label text="Nenhum alerta no momento."/></placeholder>
-                </TableView>
-                <HBox alignment="CENTER_RIGHT">
-                    <children>
-                        <Button onAction="#atualizar" styleClass="botao-primario" text="Atualizar"/>
-                    </children>
-                </HBox>
             </children>
         </VBox>
-    </center>
-</BorderPane>
+    </children>
+</StackPane>
