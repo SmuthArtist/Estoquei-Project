@@ -1,4 +1,5 @@
 package controller;
+
 public enum TipoRelatorio {
     COMPLETO("Relatório Completo"),
     MAIS_VENDIDOS("Apenas Mais Vendidos"),

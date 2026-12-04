@@ -1,12 +1,11 @@
 package view;
 
 import controller.GeradorRelatorio;
-
-import javax.swing.JFileChooser;
-import javax.swing.JOptionPane;
 import java.io.File;
 import java.io.IOException;
 import java.time.LocalDate;
+import javax.swing.JFileChooser;
+import javax.swing.JOptionPane;
 
 public class MenuRelatoriosView {
 

@@ -5,7 +5,7 @@ import model.ItemVenda;
 import model.Produto;
 import model.Venda;
 import model.preco.PoliticaDePreco;
-import src.repository.Repositorio;
+import repository.Repositorio;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;

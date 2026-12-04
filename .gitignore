@@ -1,0 +1,16 @@
+# Arquivos de persistência gerados localmente:
+dados/
+*.dat
+
+# Arquivos compilados do Java:
+bin/
+target/
+out/
+*.class
+*.jar
+
+# Configurações locais do VS Code:
+.vscode/
+.settings/
+.classpath
+.project
