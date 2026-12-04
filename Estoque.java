@@ -2,7 +2,13 @@ package model;
 import java.util.ArrayList;
 
 public class Estoque {
-    ArrayList<Produto> ProdutosCadastrados = new ArrayList<>();
+    private ArrayList<Produto> ProdutosCadastrados = new ArrayList<>();
+
+    public void ListarProdutos(){
+        for(Produto itens : ProdutosCadastrados){
+            System.out.println("Nome: " + itens.getNome() + "  Quantidade:" + itens.getQuantidade() + "  Preco:" + itens.getPrecoUnitario() + "  Codigo:" + itens.getCodigo());
+        }
+    }
 
     public Produto getProdutoCadastrado(int codigo){
         for(Produto itens : ProdutosCadastrados){
