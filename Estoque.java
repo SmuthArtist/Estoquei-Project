@@ -1,8 +1,10 @@
 package model;
 import java.util.ArrayList;
 
+//Classe que gerencia o cadastro de produtos presentes no Estoque
 public class Estoque {
     private ArrayList<Produto> ProdutosCadastrados = new ArrayList<>();
+    private ArrayList<Historico> HistoricoProdutos = new ArrayList<>();
 
     public void ListarProdutos(){
         for(Produto itens : ProdutosCadastrados){
@@ -13,6 +15,15 @@ public class Estoque {
     public Produto getProdutoCadastrado(int codigo){
         for(Produto itens : ProdutosCadastrados){
             if(itens.getCodigo() == codigo){
+                return itens;
+            }
+        }
+        return null;
+    }
+
+    public Historico getHistoricoDeProduto(int codigo){
+        for(Historico itens : HistoricoProdutos){
+            if(itens.getId() == codigo){
                 return itens;
             }
         }
@@ -30,6 +41,9 @@ public class Estoque {
         }else{
             ProdutosCadastrados.add(new Produto(codigo, nome, custo, fornecedor, categoria, estoqueMinimo));
         }
+        //Esse tranbolho embaixo é feio, mas funciona. Ele pega o ultimo item adicionado no ArrayList ProdutosCadastrados e tendo a referencia dele por ser o ultimo(Tamanho do array-1) ele puxa o nome e o codigo, e sempre vai ser o ultimo porque chama na hora do cadastro
+        HistoricoProdutos.add(new Historico(ProdutosCadastrados.get(ProdutosCadastrados.size()-1).getCodigo(), ProdutosCadastrados.get(ProdutosCadastrados.size()-1).getNome()));
+        
         return true;
     }
 
@@ -44,6 +58,7 @@ public class Estoque {
         try{
             if(ItemEmAjuste.isPrecoValido(ajuste) == true){
                 ItemEmAjuste.setPrecoUnitario(ajuste);
+                getHistoricoDeProduto(ItemEmAjuste.getCodigo()).registrarNoHistorico(ajuste);
                 return true;
             }
         }catch(PrecoInvalidoException e){

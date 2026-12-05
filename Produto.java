@@ -1,5 +1,7 @@
 package model;
 
+//Classe de cadastro de um produto a ser atribuido ao estoque
+//NOTA IMPORTANTE: como a classe Produto é um cadastro de um tipo de produto presente no estoque os atributos que precisem de validação como preço e quantidade não são iniciados no construtor, e para acrecimo e redução do estoque de Produtos fisicos deve ser usado o atributo quantidade, a remoção de uma classe Produto significa que o Estoque não aceita mais aquele tipo de produto, oque é diferente de aceitar e não ter(quantidade=0)
 public class Produto {
     
     //Atributos gerados na construção
