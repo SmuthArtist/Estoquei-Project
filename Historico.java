@@ -1,6 +1,8 @@
 package model;
 import java.util.ArrayList;
+import java.time.LocalDate;
 
+//Classe que armazena em uma String o historico de preços mudados de UM produto, referenciado pelo codigo
 public class Historico {
     private int codigoItem;
     private String nomeItem;
@@ -16,7 +18,7 @@ public class Historico {
     }
 
     public void registrarNoHistorico(double preco){
-        Registros.add(preco + "  ||  Data:");
+        Registros.add(preco + "  ||  Data: " + LocalDate.now());
     }
 
     public void ListarHistorico(){

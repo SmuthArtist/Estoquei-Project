@@ -21,4 +21,10 @@ public class ItemVenda {
     public int getQuantidade(){
         return this.quantidade;
     }
+    public int getCodigo(){
+        return this.codigo;
+    }
+    public String getNome(){
+        return this.nome;
+    }
 }
