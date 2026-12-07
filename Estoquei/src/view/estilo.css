@@ -1,0 +1,120 @@
+/* Estoquei - light mode */
+.tela {
+    -coral: #ff746a;
+    -laranja: #ffb46c;
+    -ciano: #73e3f8;
+    -texto: #111111;
+    -cinza: #888888;
+    -borda: #777777;
+    -fx-font-family: "Poppins";
+    -fx-font-size: 14px;
+}
+
+/* Fundo e cartão principal */
+.fundo { -fx-background-color: -laranja; }
+.moldura { -fx-padding: 60 65 50 65; }
+.cartao-principal { -fx-background-color: white; -fx-background-radius: 30; -fx-spacing: 14; }
+.conteudo { -fx-padding: 0 16 16 16; -fx-spacing: 12; }
+.painel {
+    -fx-background-color: white;
+    -fx-background-radius: 30;
+    -fx-border-color: #dddddd;
+    -fx-border-width: 2;
+    -fx-border-radius: 30;
+    -fx-padding: 12 16 12 16;
+    -fx-spacing: 10;
+}
+
+/* Cabeçalho */
+.cabecalho { -fx-background-color: -coral; -fx-background-radius: 30; -fx-padding: 12 32 12 32; }
+.titulo { -fx-text-fill: white; -fx-font-size: 28px; -fx-font-weight: bold; }
+.subtitulo { -fx-text-fill: white; -fx-font-size: 20px; }
+
+/* Textos */
+.rotulo { -fx-text-fill: -texto; -fx-font-weight: bold; }
+.secao { -fx-text-fill: -texto; -fx-font-size: 18px; -fx-font-weight: bold; }
+.valor { -fx-text-fill: -cinza; -fx-font-weight: bold; }
+
+/* Legendas dos alertas */
+.legenda { -fx-text-fill: #555555; -fx-border-width: 2; -fx-border-radius: 30; -fx-background-radius: 30; -fx-padding: 3 22 3 22; }
+.legenda-falta { -fx-border-color: -coral; }
+.legenda-baixo { -fx-border-color: -laranja; }
+
+/* Ícones desenhados (SVGPath) */
+.icone { -fx-fill: transparent; -fx-stroke-width: 3; -fx-stroke-line-cap: round; -fx-stroke-line-join: round; }
+.icone-coral { -fx-stroke: -coral; }
+.icone-laranja { -fx-stroke: -laranja; }
+
+/* Botões */
+.tela .button, .tela .toggle-button {
+    -fx-background-radius: 30;
+    -fx-border-radius: 30;
+    -fx-padding: 6 26 6 26;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+.tela .botao-primario { -fx-background-color: -coral; -fx-text-fill: white; }
+.tela .botao-secundario { -fx-background-color: -ciano; -fx-text-fill: -texto; }
+.tela .botao-contorno { -fx-background-color: white; -fx-border-color: -coral; -fx-border-width: 2; -fx-text-fill: -texto; }
+.tela .botao-contorno-ciano { -fx-background-color: white; -fx-border-color: -ciano; -fx-border-width: 3; -fx-text-fill: -texto; }
+.tela .botao-icone { -fx-background-color: transparent; -fx-padding: 2; }
+.tela .button:hover, .tela .toggle-button:hover { -fx-opacity: 0.85; }
+.tela .toggle-button { -fx-background-color: white; -fx-border-color: -coral; -fx-border-width: 2; -fx-text-fill: -texto; }
+.tela .toggle-button:selected { -fx-background-color: -coral; -fx-text-fill: white; }
+
+/* Campos */
+.tela .text-field {
+    -fx-background-color: white;
+    -fx-background-radius: 30;
+    -fx-border-color: #bbbbbb;
+    -fx-border-width: 2;
+    -fx-border-radius: 30;
+    -fx-padding: 5 16 5 16;
+    -fx-alignment: center;
+}
+.tela .text-field.campo-coral { -fx-border-color: -coral; }
+.tela .text-field:focused { -fx-border-color: -coral; }
+.tela .combo-box-base {
+    -fx-background-color: white;
+    -fx-background-radius: 30;
+    -fx-border-color: -borda;
+    -fx-border-radius: 30;
+    -fx-padding: 2 8 2 8;
+}
+.tela .combo-box-base.combo-destaque { -fx-border-color: -coral; -fx-border-width: 2; }
+.tela .combo-box-base:focused { -fx-border-color: -coral; }
+.tela .combo-box-base .list-cell { -fx-background-color: transparent; -fx-text-fill: -texto; }
+.tela .combo-box-base .arrow-button { -fx-background-color: transparent; }
+.combo-box-popup .list-cell:filled:hover,
+.combo-box-popup .list-cell:filled:selected { -fx-background-color: -ciano; -fx-text-fill: -texto; }
+
+/* Tabelas */
+.tela .table-view {
+    -fx-control-inner-background: white;
+    -fx-control-inner-background-alt: white;
+    -fx-background-color: white;
+    -fx-border-color: -laranja;
+    -fx-border-width: 3;
+    -fx-padding: 0;
+}
+.tela .table-view .column-header-background { -fx-background-color: -laranja; }
+.tela .table-view .column-header,
+.tela .table-view .filler { -fx-background-color: transparent; -fx-border-color: transparent; -fx-size: 40px; }
+.tela .table-view .column-header .label { -fx-text-fill: -texto; -fx-font-weight: bold; -fx-alignment: center; }
+.tela .table-view.tabela-ciano { -fx-border-color: -borda; -fx-border-width: 1; }
+.tela .table-view.tabela-ciano .column-header-background { -fx-background-color: -ciano; }
+.tela .table-view .placeholder .label { -fx-text-fill: -cinza; -fx-font-size: 14px; }
+.tela .table-row-cell { -fx-background-color: white; -fx-table-cell-border-color: #eeeeee; -fx-cell-size: 38px; }
+.tela .table-row-cell .table-cell { -fx-text-fill: -texto; -fx-alignment: center; }
+.tela .table-row-cell.linha-falta { -fx-background-color: #ffc2bd; }
+.tela .table-row-cell.linha-baixo { -fx-background-color: #ffe0c2; }
+.tela .table-row-cell:filled:selected,
+.tela .table-row-cell.linha-falta:filled:selected,
+.tela .table-row-cell.linha-baixo:filled:selected { -fx-background-color: -ciano; }
+
+/* Área de texto (relatório em texto) */
+.tela .text-area { -fx-font-family: "Monospaced"; -fx-border-color: -borda; -fx-border-width: 1; }
+
+/* Relatórios: espaço entre filtros, tabela e botões */
+.espaco-baixo { -fx-padding: 0 0 12 0; }
+.espaco-cima { -fx-padding: 12 0 0 0; }

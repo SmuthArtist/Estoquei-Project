@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.ToggleButton?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<StackPane prefHeight="800.0" prefWidth="1280.0" styleClass="tela, fundo" stylesheets="@estilo.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.RelatoriosView">
+    <children>
+        <StackPane styleClass="moldura">
+            <children>
+                <VBox styleClass="cartao-principal">
+                    <children>
+                        <HBox alignment="CENTER_LEFT" styleClass="cabecalho">
+                            <children>
+                                <Label styleClass="titulo" text="Relatórios" />
+                                <Region HBox.hgrow="ALWAYS" />
+                                <Label styleClass="subtitulo" text="Em falta, em excesso, em promoção e mais vendidos" />
+                            </children>
+                        </HBox>
+                        <BorderPane styleClass="conteudo" VBox.vgrow="ALWAYS">
+                            <top>
+                                    <HBox alignment="BOTTOM_LEFT" spacing="24.0" styleClass="espaco-baixo">
+                                        <children>
+                                            <VBox spacing="4.0">
+                                                <children>
+                                                    <Label styleClass="secao" text="Relatório:" />
+                                                    <ComboBox fx:id="cbTipo" prefWidth="250.0" promptText="Tipo" />
+                                                </children>
+                                            </VBox>
+                                            <VBox spacing="4.0">
+                                                <children>
+                                                    <Label styleClass="secao" text="Período:" />
+                                                    <ComboBox fx:id="cbPeriodo" prefWidth="190.0" promptText="Período" />
+                                                </children>
+                                            </VBox>
+                                            <VBox spacing="4.0">
+                                                <children>
+                                                    <Label styleClass="secao" text="Ordenar por:" />
+                                                    <ComboBox fx:id="cbOrdenar" onAction="#ordenar" prefWidth="190.0" promptText="Coluna" />
+                                                </children>
+                                            </VBox>
+                                            <Region HBox.hgrow="ALWAYS" />
+                                            <Button onAction="#exportar" styleClass="botao-contorno-ciano" text="Exportar" />
+                                        </children>
+                                    </HBox>
+                            </top>
+                            <bottom>
+                                    <HBox alignment="CENTER_RIGHT" spacing="12.0" styleClass="espaco-cima">
+                                        <children>
+                                            <ToggleButton selected="true" text="Tabela">
+                                                <toggleGroup><ToggleGroup fx:id="grupoVisao" /></toggleGroup>
+                                            </ToggleButton>
+                                            <ToggleButton fx:id="btnTexto" text="Texto" toggleGroup="$grupoVisao" />
+                                            <Button onAction="#gerar" styleClass="botao-secundario" text="Gerar" />
+                                        </children>
+                                    </HBox>
+                            </bottom>
+                            <center>
+                                    <StackPane>
+                                        <children>
+                                            <TableView fx:id="tabela" styleClass="tabela-ciano">
+                                                <columns>
+                                                    <TableColumn fx:id="colCodigo" sortable="false" text="Código" />
+                                                    <TableColumn fx:id="colProduto" sortable="false" text="Produto" />
+                                                    <TableColumn fx:id="colEstoque" sortable="false" text="Estoque" />
+                                                    <TableColumn fx:id="colMinimo" sortable="false" text="Mínimo" />
+                                                    <TableColumn fx:id="colPreco" sortable="false" text="Preço" />
+                                                    <TableColumn fx:id="colVendidos" sortable="false" text="Vendidos" />
+                                                </columns>
+                                                <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY" /></columnResizePolicy>
+                                                <placeholder><Label text="Gere um relatório para ver os dados" /></placeholder>
+                                            </TableView>
+                                            <TextArea fx:id="txtRelatorio" editable="false" promptText="O texto do relatório aparece aqui." visible="false" />
+                                        </children>
+                                    </StackPane>
+                            </center>
+                        </BorderPane>
+                    </children>
+                </VBox>
+            </children>
+        </StackPane>
+        <ImageView fitHeight="54.0" fitWidth="97.0" onMouseClicked="#voltarInicio" pickOnBounds="true" preserveRatio="true" style="-fx-cursor: hand;" StackPane.alignment="TOP_LEFT">
+            <image><Image url="@logo.png" /></image>
+            <StackPane.margin><Insets left="14.0" top="12.0" /></StackPane.margin>
+        </ImageView>
+        <ImageView fitHeight="64.0" fitWidth="64.0" pickOnBounds="true" preserveRatio="true" StackPane.alignment="TOP_RIGHT">
+            <image><Image url="@usuario.png" /></image>
+            <StackPane.margin><Insets right="8.0" top="8.0" /></StackPane.margin>
+        </ImageView>
+    </children>
+</StackPane>
