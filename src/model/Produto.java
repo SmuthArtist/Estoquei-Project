@@ -1,17 +1,21 @@
 package model;
 
+import exception.PrecoInvalidoException;
+import exception.QuantidadeInvalidaException;
 import java.io.Serializable;
 
+//Classe de cadastro de um produto a ser atribuido ao estoque
+//NOTA IMPORTANTE: como a classe Produto é um cadastro de um tipo de produto presente no estoque os atributos que precisem de validação como preço e quantidade não são iniciados no construtor, e para acrecimo e redução do estoque de Produtos fisicos deve ser usado o atributo quantidade, a remoção de uma classe Produto significa que o Estoque não aceita mais aquele tipo de produto, oque é diferente de aceitar e não ter(quantidade=0)
 public class Produto implements Serializable {
-    private static final long serialVersionUID = 1L;
-
+    
     //Atributos gerados na construção
-    private int codigo;
-    private String nome;
-    private double custo;
-    private String fornecedor;
-    private String categoria;
-    private int estoqueMinimo;
+    private static final long serialVersionUID = 1L;
+    private final int codigo;
+    private final String nome;
+    private final double custo;
+    private final String fornecedor;
+    private final String categoria;
+    private final int estoqueMinimo;
 
     //Atributos que precisam de checagem
     private double precoUnitario;
@@ -57,16 +61,16 @@ public class Produto implements Serializable {
 
     //Checagems
     public boolean isPrecoValido(double ofertaPreco){
-        if(ofertaPreco > custo){
-            return true;
+        if(ofertaPreco <= custo){
+            throw new PrecoInvalidoException("Preco invalido");
         }
-        return false;
+        return true;
     }
     public boolean isQuantidadeValida(int adicao){
-        if(quantidade + adicao > estoqueMinimo){
-            return true;
+        if((quantidade + adicao) <= estoqueMinimo){
+            throw new QuantidadeInvalidaException("Quantidade Invalida");
         }
-        return false;
+        return true;
     }
 
     //Setters
