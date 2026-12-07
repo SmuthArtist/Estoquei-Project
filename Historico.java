@@ -1,9 +1,12 @@
 package model;
 import java.util.ArrayList;
+import java.io.Serializable;
 import java.time.LocalDate;
 
 //Classe que armazena em uma String o historico de preços mudados de UM produto, referenciado pelo codigo
-public class Historico {
+public class Historico implements Serializable {
+    private static final long serialVersionUID = 1L;
+
     private int codigoItem;
     private String nomeItem;
     private ArrayList<String> Registros = new ArrayList<>();

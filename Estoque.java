@@ -1,8 +1,11 @@
 package model;
+import java.io.Serializable;
 import java.util.ArrayList;
 
 //Classe que gerencia o cadastro de produtos presentes no Estoque
-public class Estoque {
+public class Estoque implements Serializable {
+    private static final long serialVersionUID = 1L;
+
     private ArrayList<Produto> ProdutosCadastrados = new ArrayList<>();
     private ArrayList<Historico> HistoricoProdutos = new ArrayList<>();
 

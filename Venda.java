@@ -1,8 +1,11 @@
 package model;
 import java.util.ArrayList;
+import java.io.Serializable;
 
 //Classe dos produtos a serem comprados pelo consumidor conforme o estoque
-public class Venda {
+public class Venda implements Serializable {
+    private static final long serialVersionUID = 1L;
+
     private ArrayList<ItemVenda> Carrinho = new ArrayList<>();
     
     private Produto ItemCompra = null;
