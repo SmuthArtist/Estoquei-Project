@@ -58,12 +58,15 @@ public class VendaController {
         iniciarVenda();
     }
 
-    public void adicionarItem(String codigoProduto, int quantidade) throws EstoqueInsuficienteException {
+    public void adicionarItem(int codigoProduto, int quantidade) throws EstoqueInsuficienteException {
         if (quantidade <= 0) {
             throw new IllegalArgumentException("A quantidade deve ser maior que zero.");
         }
 
         Produto produto = estoqueController.buscarProdutoPorCodigo(codigoProduto);
+        if (produto == null) {
+            throw new IllegalArgumentException("Produto não encontrado para o código: " + codigoProduto);
+        }
 
         if (produto.getQuantidade() < quantidade) {
             throw new EstoqueInsuficienteException(
@@ -93,6 +96,17 @@ public class VendaController {
         itensPorProduto.put(produto, new ItemVenda(produto, quantidade, precoAplicado));
     }
 
+    public void adicionarItem(String codigoProduto, int quantidade) throws EstoqueInsuficienteException {
+        if (codigoProduto == null || codigoProduto.isBlank()) {
+            throw new IllegalArgumentException("O código do produto não pode ser vazio.");
+        }
+        try {
+            adicionarItem(Integer.parseInt(codigoProduto.trim()), quantidade);
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("Código de produto inválido: " + codigoProduto, e);
+        }
+    }
+
     private double calcularPrecoUnitario(Produto produto, int quantidade) {
         if (politicaDePreco != null) {
             return politicaDePreco.calcularPreco(produto, quantidade);
@@ -112,7 +126,7 @@ public class VendaController {
         }
 
         for (ItemVenda item : itensPorProduto.values()) {
-            Produto produto = item.getProduto();
+            Produto produto = buscarProdutoAtual(item.getCodigo());
             if (produto.getQuantidade() < item.getQuantidade()) {
                 throw new EstoqueInsuficienteException(
                         "Estoque insuficiente para concluir item '" + produto.getNome()
@@ -129,8 +143,10 @@ public class VendaController {
                 : "Venda";
 
         for (ItemVenda item : itensSnapshot) {
-            String obsItem = prefixoObs + " | Preço unitário aplicado: " + item.getPrecoUnitarioAplicado();
-            estoqueController.registrarSaida(item.getProduto(), item.getQuantidade(), obsItem);
+            Produto produto = buscarProdutoAtual(item.getCodigo());
+            double precoAplicado = item.getPrecoUnitarioAplicado();
+            String obsItem = prefixoObs + " | Preço unitário aplicado: " + precoAplicado;
+            estoqueController.registrarSaida(produto, item.getQuantidade(), obsItem);
         }
 
         Venda venda = new Venda(
@@ -151,11 +167,41 @@ public class VendaController {
         return totalVenda;
     }
 
+    private Produto buscarProdutoAtual(int codigoProduto) {
+        Produto produto = estoqueController.buscarProdutoPorCodigo(codigoProduto);
+        if (produto == null) {
+            throw new IllegalArgumentException("Produto não encontrado no estoque para o código: " + codigoProduto);
+        }
+        return produto;
+    }
+
     public List<ItemVenda> listarItensVendaAtual() {
         return Collections.unmodifiableList(new ArrayList<>(itensPorProduto.values()));
     }
 
     public List<Venda> listarVendasRegistradas() {
         return Collections.unmodifiableList(vendasRegistradas);
+    }
+
+    public List<ItemVenda> listarItensVendidosEntre(LocalDateTime inicio, LocalDateTime fim) {
+        if (inicio == null || fim == null) {
+            throw new IllegalArgumentException("As datas de início e fim não podem ser nulas.");
+        }
+        if (fim.isBefore(inicio)) {
+            throw new IllegalArgumentException("A data final não pode ser anterior à data inicial.");
+        }
+
+        List<ItemVenda> resultado = new ArrayList<>();
+        for (Venda venda : vendasRegistradas) {
+            if (venda == null || venda.getData() == null) {
+                continue;
+            }
+            LocalDateTime dataVenda = venda.getData();
+            boolean dentroDoPeriodo = !dataVenda.isBefore(inicio) && !dataVenda.isAfter(fim);
+            if (dentroDoPeriodo && venda.getItens() != null) {
+                resultado.addAll(venda.getItens());
+            }
+        }
+        return resultado;
     }
 }
