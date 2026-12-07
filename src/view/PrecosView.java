@@ -8,9 +8,9 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.util.StringConverter;
+import model.HistoricoPreco;
 import model.Produto;
-import model.preco.HistoricoPreco;
-import model.preco.SugestaoPreco;
+import model.SugestaoPreco;
 
 import java.util.Objects;
 

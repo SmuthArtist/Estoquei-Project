@@ -1,4 +1,4 @@
-/* Estoquei - (light mode) */
+/* Estoquei - light mode */
 .tela {
     -coral: #ff746a;
     -laranja: #ffb46c;
@@ -11,7 +11,8 @@
 }
 
 /* Fundo e cartão principal */
-.fundo { -fx-background-color: -laranja; -fx-padding: 60 65 50 65; }
+.fundo { -fx-background-color: -laranja; }
+.moldura { -fx-padding: 60 65 50 65; }
 .cartao-principal { -fx-background-color: white; -fx-background-radius: 30; -fx-spacing: 14; }
 .conteudo { -fx-padding: 0 16 16 16; -fx-spacing: 12; }
 .painel {
@@ -39,7 +40,7 @@
 .legenda-falta { -fx-border-color: -coral; }
 .legenda-baixo { -fx-border-color: -laranja; }
 
-/* Ícones */
+/* Ícones desenhados (SVGPath) */
 .icone { -fx-fill: transparent; -fx-stroke-width: 3; -fx-stroke-line-cap: round; -fx-stroke-line-join: round; }
 .icone-coral { -fx-stroke: -coral; }
 .icone-laranja { -fx-stroke: -laranja; }
