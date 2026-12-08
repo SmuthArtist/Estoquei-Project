@@ -79,11 +79,9 @@ public class EstoqueController {
     }
 
     /**
-     * Cadastra um produto a partir dos dados digitados na tela.
-     * Se a data de validade for informada o produto é perecível.
-     *
-     * @throws IllegalArgumentException se algum dado for inválido (preço menor que o custo, código repetido...)
-     */
+      Cadastra um produto a partir dos dados digitados na tela.
+      Se a data de validade for informada o produto é perecível.
+    */
     public Produto cadastrarProduto(String codigo, String nome, double preco, double custo, int quantidade,
                                     int estoqueMinimo, Fornecedor fornecedor, String nomeCategoria,
                                     LocalDate validade) {
@@ -111,10 +109,7 @@ public class EstoqueController {
         return produto;
     }
 
-    /**
-     * Atualiza os dados de um produto já cadastrado (o código, o preço e a quantidade não mudam aqui:
-     * preço é alterado na tela de Preços e a quantidade pelas entradas e vendas).
-     */
+    
     public void atualizarProduto(String codigo, String nome, double custo, int estoqueMinimo,
                                  Fornecedor fornecedor, String nomeCategoria, LocalDate validade) {
         Produto produto = buscarProdutoPorCodigo(codigo);
@@ -136,7 +131,6 @@ public class EstoqueController {
         sincronizarProduto(produto);
     }
 
-    /** Remove o produto do cadastro (as vendas já feitas continuam no histórico). */
     public void removerProduto(String codigo) {
         Produto produto = buscarProdutoPorCodigo(codigo);
         produtos.remove(produto);

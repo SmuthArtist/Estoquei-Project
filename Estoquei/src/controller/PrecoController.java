@@ -24,9 +24,8 @@ import java.util.Objects;
 public class PrecoController {
 
     private static final int LIMIAR_VOLUME_ATACADO = 6;
-    private static final int DIAS_ALERTA_VALIDADE = 7;        // perecível vence em até 7 dias
-    private static final double DESCONTO_VALIDADE = 0.20;     // desconto sugerido para perecível perto de vencer
-
+    private static final int DIAS_ALERTA_VALIDADE = 7;        
+    private static final double DESCONTO_VALIDADE = 0.20;     
     private final EstoqueController estoqueController;
     private VendaController vendaController;
     private boolean podeAlterarPrecos = true;
@@ -173,7 +172,6 @@ public class PrecoController {
         return novasSugestoes;
     }
 
-    /** Só o gerente pode alterar preços e aprovar/rejeitar sugestões. */
     public void setPodeAlterarPrecos(boolean podeAlterarPrecos) {
         this.podeAlterarPrecos = podeAlterarPrecos;
     }
@@ -188,18 +186,10 @@ public class PrecoController {
         }
     }
 
-    /**
-     * Informa de onde vêm as vendas usadas na análise de oferta x demanda
-     * (necessário para {@link #gerarSugestoes(int)}).
-     */
     public void setVendaController(VendaController vendaController) {
         this.vendaController = vendaController;
     }
 
-    /**
-     * Gera sugestões de preço analisando as vendas dos últimos {@code dias} dias.
-     * As sugestões pendentes de análises anteriores são descartadas para não duplicar itens.
-     */
     public List<SugestaoPreco> gerarSugestoes(int dias) {
         if (dias <= 0) {
             throw new IllegalArgumentException("O período em dias deve ser maior que zero.");
@@ -218,11 +208,6 @@ public class PrecoController {
         return gerarSugestoesPorItensVendidos(dias, itens);
     }
 
-    /**
-     * Altera manualmente o preço de um produto e registra a mudança no histórico.
-     *
-     * @throws PrecoInvalidoException se o preço for zero/negativo, menor que o custo ou igual ao atual
-     */
     public HistoricoPreco alterarPreco(String codigoProduto, double novoPreco) throws PrecoInvalidoException {
         exigirPermissao();
         Produto produto = estoqueController.buscarProdutoPorCodigo(codigoProduto);
@@ -233,7 +218,7 @@ public class PrecoController {
             throw new PrecoInvalidoException("O novo preço é igual ao preço atual.");
         }
 
-        produto.setPrecoUnitario(precoFinal); // valida: > 0 e >= custo
+        produto.setPrecoUnitario(precoFinal); 
         estoqueController.sincronizarProduto(produto);
 
         HistoricoPreco registro = new HistoricoPreco(produto, precoAnterior, precoFinal, LocalDateTime.now());

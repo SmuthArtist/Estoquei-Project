@@ -71,7 +71,6 @@ public class Fornecedor implements Serializable {
         this.email = email;
     }
 
-    // Em Fornecedor.java
 @Override
 public boolean equals(Object o) {
     if (this == o) return true;

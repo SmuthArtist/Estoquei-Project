@@ -21,7 +21,7 @@ public final class UtilView {
     private UtilView() {
     }
 
-    /** Formata um valor em reais, ex.: "R$ 12,50". */
+    // Formata um valor em reais, ex.: "R$ 12,50". 
     public static String moeda(double valor) {
         return String.format(PT_BR, "R$ %,.2f", valor);
     }
@@ -30,13 +30,13 @@ public final class UtilView {
         return data == null ? "" : data.format(DATA_HORA);
     }
 
-    /** Liga uma coluna a um texto calculado a partir da linha. */
+    // Liga uma coluna a um texto calculado a partir da linha.
     public static <T> void coluna(TableColumn<T, String> coluna, Function<T, String> valor) {
         coluna.setCellValueFactory(d -> new SimpleStringProperty(valor.apply(d.getValue())));
         coluna.setSortable(false);
     }
 
-    /** Mostra uma exceção como mensagem amigável (nunca o stack trace). */
+    // Mostra uma exceção como mensagem amigável.
     public static void erro(Throwable e) {
         mostrar(Alert.AlertType.ERROR, "Não foi possível concluir", mensagem(e));
     }
@@ -49,7 +49,7 @@ public final class UtilView {
         mostrar(Alert.AlertType.INFORMATION, "Pronto", mensagem);
     }
 
-    /** Pergunta Sim/Não ao usuário. */
+    // Pergunta Sim/Não ao usuário.
     public static boolean confirmar(String pergunta) {
         Alert alerta = new Alert(Alert.AlertType.CONFIRMATION, pergunta, ButtonType.YES, ButtonType.NO);
         alerta.setTitle("Confirmar");
@@ -65,7 +65,7 @@ public final class UtilView {
         alerta.showAndWait();
     }
 
-    /* Mensagens de exceções. */
+    // Mensagens de exceções.
     private static String mensagem(Throwable e) {
         String pacote = e.getClass().getPackageName();
         boolean dominio = e instanceof IllegalArgumentException

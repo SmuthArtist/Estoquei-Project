@@ -10,11 +10,7 @@ import model.Venda;
 
 import java.util.List;
 
-/*
-  Histórico de compras.
-  - Gerente e funcionário veem todas as compras feitas no mercado.
-  - Cliente vê somente as compras dele.
-*/
+
 public class HistoricoComprasView {
 
     @FXML private Label lblTitulo;
@@ -28,7 +24,7 @@ public class HistoricoComprasView {
     @FXML private TableColumn<Venda, String> colTotal;
 
     private VendaController vendas;
-    private String nomeCliente; // null = todas as compras do mercado
+    private String nomeCliente; 
 
     @FXML
     private void initialize() {
@@ -38,7 +34,7 @@ public class HistoricoComprasView {
         UtilView.coluna(colTotal, v -> UtilView.moeda(v.getTotal()));
     }
 
-    /** nomeCliente = null mostra todas as compras do mercado; com um nome, só as desse cliente. */
+    // nomeCliente = null mostra todas as compras do mercado; com um nome, só as desse cliente. 
     public void setDados(VendaController vendas, String nomeCliente) {
         this.vendas = vendas;
         this.nomeCliente = nomeCliente;
@@ -79,7 +75,6 @@ public class HistoricoComprasView {
         return texto.toString();
     }
 
-    /** Clicar na logo volta para a tela inicial. */
     @FXML
     private void voltarInicio() {
         Navegacao.abrirInicio();

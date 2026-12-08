@@ -7,9 +7,7 @@ import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import model.Fornecedor;
 
-/*
-  Cadastro de fornecedores (somente gerente).
-*/
+
 public class FornecedoresView {
 
     @FXML private TextField txtNome;
@@ -63,7 +61,6 @@ public class FornecedoresView {
         return texto == null || texto.isBlank() ? "-" : texto;
     }
 
-    /** Clicar na logo volta para a tela inicial. */
     @FXML
     private void voltarInicio() {
         Navegacao.abrirInicio();

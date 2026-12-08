@@ -66,8 +66,6 @@ public class PrecosView {
         });
     }
 
-    /** Recebe os controllers do back-end. Chamar logo após o load() do FXML. */
-    /** Funcionário só consulta: não pode aprovar/rejeitar sugestões nem alterar preços. */
     public void setSomenteLeitura(boolean somenteLeitura) {
         btnRejeitar.setDisable(somenteLeitura);
         btnAprovar.setDisable(somenteLeitura);
@@ -173,7 +171,6 @@ public class PrecosView {
         return p == null ? "" : p.getCodigo() + " - " + p.getNome();
     }
 
-    /** Clicar na logo volta para a tela inicial. */
     @FXML
     private void voltarInicio() {
         Navegacao.abrirInicio();

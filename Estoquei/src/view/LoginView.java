@@ -8,9 +8,7 @@ import javafx.scene.control.TextField;
 import model.Conta;
 import model.Perfil;
 
-/*
-  Tela de login (Login.fxml). Só lê os campos; a regra está em ContaController.
-*/
+
 public class LoginView {
 
     @FXML private TextField campoNome;

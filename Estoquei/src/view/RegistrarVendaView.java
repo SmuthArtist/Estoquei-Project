@@ -57,7 +57,7 @@ public class RegistrarVendaView {
     public void setControladores(VendaController vendas, EstoqueController estoque, ContaController contas) {
         this.vendas = vendas;
         this.estoque = estoque;
-        vendas.iniciarVenda(); // começa uma venda vazia
+        vendas.iniciarVenda(); 
 
         cbCliente.getItems().clear();
         cbCliente.getItems().add(SEM_CADASTRO);
@@ -126,7 +126,6 @@ public class RegistrarVendaView {
         lblTotal.setText(UtilView.moeda(vendas.calcularTotalVenda()));
     }
 
-    /** Clicar na logo volta para a tela inicial. */
     @FXML
     private void voltarInicio() {
         Navegacao.abrirInicio();

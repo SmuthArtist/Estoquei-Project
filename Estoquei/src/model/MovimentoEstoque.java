@@ -93,7 +93,7 @@ public class MovimentoEstoque implements Serializable {
     public void setObservacao(String observacao) {
         this.observacao = observacao != null ? observacao : "";
     }
-// Em MovimentoEstoque.java
+
 @Override
 public boolean equals(Object o) {
     if (this == o) return true;

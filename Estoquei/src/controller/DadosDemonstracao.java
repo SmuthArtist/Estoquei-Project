@@ -15,16 +15,15 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
 
-/**
- * Dados de exemplo para a apresentação. Só são criados quando ainda não existe
- * nenhum produto gravado (primeira execução ou pasta "dados" apagada).
- */
+
+  // Dados de exemplo para a apresentação. Só são criados quando ainda não existe
+
 public final class DadosDemonstracao {
 
     private DadosDemonstracao() {
     }
 
-    /** Grava produtos e vendas de dias anteriores. Retorna true se criou dados. */
+    // Grava produtos e vendas de dias anteriores. Retorna true se criou dados. 
     public static boolean semearBase(Repositorio<Produto, String> produtos, Repositorio<Venda, String> vendas) {
         if (!produtos.listarTodos().isEmpty()) {
             return false;
@@ -77,7 +76,6 @@ public final class DadosDemonstracao {
         return true;
     }
 
-    /** Registra vendas de hoje pelo VendaController (baixam o estoque de verdade). */
     public static void semearVendasDeHoje(VendaController vendas) {
         try {
             vendas.iniciarVenda("cliente");

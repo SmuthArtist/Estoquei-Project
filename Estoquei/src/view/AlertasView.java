@@ -23,7 +23,6 @@ public class AlertasView {
 
     private EstoqueController estoque;
 
-    /* Chamado pelo JavaFX depois de carregar o FXML. */
     @FXML
     private void initialize() {
         configurar(colCodigo, p -> String.valueOf(p.getCodigo()));
@@ -44,7 +43,6 @@ public class AlertasView {
         });
     }
 
-    /* Recebe o controller do back-end. Chamar logo após o load(). */
     public void setEstoque(EstoqueController estoque) {
         this.estoque = estoque;
         atualizar();
@@ -66,7 +64,6 @@ public class AlertasView {
         coluna.setSortable(false);
     }
 
-    /** Clicar na logo volta para a tela inicial. */
     @FXML
     private void voltarInicio() {
         Navegacao.abrirInicio();

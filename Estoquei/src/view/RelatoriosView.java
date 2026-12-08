@@ -99,7 +99,6 @@ public class RelatoriosView {
         }
     }
 
-    /** Ordena a tabela usando o merge sort do controller. */
     @FXML
     private void ordenar() {
         String coluna = cbOrdenar.getValue();
@@ -138,7 +137,7 @@ public class RelatoriosView {
         }
     }
 
-    /** Escolhe o critério de ordenação a partir do nome da coluna (Vendidos: do maior para o menor). */
+    // Escolhe o critério de ordenação a partir do nome da coluna (Vendidos: do maior para o menor). 
     private Comparator<ItemRelatorio> comparadorDa(String coluna) {
         return switch (coluna) {
             case "Código" -> Comparator.comparing(ItemRelatorio::codigo, String.CASE_INSENSITIVE_ORDER);
@@ -164,7 +163,6 @@ public class RelatoriosView {
         };
     }
 
-    /** Clicar na logo volta para a tela inicial. */
     @FXML
     private void voltarInicio() {
         Navegacao.abrirInicio();

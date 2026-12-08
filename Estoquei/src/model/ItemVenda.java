@@ -25,10 +25,6 @@ public class ItemVenda implements Serializable {
         this.precoUnitarioAplicado = precoUnitarioAplicado;
     }
 
-    /**
-     * Calcula o subtotal do item: quantidade * preço unitário aplicado,
-     * arredondado para duas casas decimais.
-     */
     public double getSubtotal() {
         return Math.round((this.quantidade * this.precoUnitarioAplicado) * 100.0) / 100.0;
     }

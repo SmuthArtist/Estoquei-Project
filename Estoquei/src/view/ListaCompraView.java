@@ -19,10 +19,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-/*
-  Tela da lista de compra: itens a repor, agrupados por fornecedor.
-  As quantidades e os custos vêm de FornecedorController.
-*/
+
 public class ListaCompraView {
 
     private static final String TODOS = "Todos";
@@ -40,7 +37,6 @@ public class ListaCompraView {
     private Map<Fornecedor, List<Produto>> grupos = Map.of();
     private boolean atualizando;
 
-    /** Uma linha da tabela (somente exibição). */
     private record LinhaCompra(String fornecedor, String produto, int quantidade, double custo) {
     }
 
@@ -52,7 +48,6 @@ public class ListaCompraView {
         UtilView.coluna(colCusto, l -> UtilView.moeda(l.custo()));
     }
 
-    /** Recebe os controllers do back-end. Chamar logo após o load() do FXML. */
     public void setControladores(FornecedorController fornecedores, GeradorRelatorio gerador) {
         this.fornecedores = fornecedores;
         this.gerador = gerador;
@@ -134,7 +129,6 @@ public class ListaCompraView {
         }
     }
 
-    /** Monta o texto da lista exatamente como está na tela. */
     private String montarTexto() {
         Map<String, List<LinhaCompra>> porFornecedor = new LinkedHashMap<>();
         for (LinhaCompra l : tabela.getItems()) {
@@ -153,7 +147,6 @@ public class ListaCompraView {
         return sb.toString();
     }
 
-    /** Clicar na logo volta para a tela inicial. */
     @FXML
     private void voltarInicio() {
         Navegacao.abrirInicio();

@@ -55,7 +55,6 @@ public class Categoria implements Serializable {
         this.descricao = descricao != null ? descricao : "";
     }
 
-   // Em Categoria.java
 @Override
 public boolean equals(Object o) {
     if (this == o) return true;

@@ -79,7 +79,7 @@ public class HistoricoPreco implements Serializable {
         }
         this.data = data;
     }
-// Em HistoricoPreco.java
+    
 @Override
 public boolean equals(Object o) {
     if (this == o) return true;

@@ -185,7 +185,6 @@ public class VendaController {
         return Collections.unmodifiableList(new ArrayList<>(itensPorProduto.values()));
     }
 
-    /** Soma de todas as vendas registradas. */
     public double calcularTotalVendido() {
         double total = 0;
         for (Venda venda : vendasRegistradas) {
@@ -194,7 +193,6 @@ public class VendaController {
         return total;
     }
 
-    /** Vendas feitas para um cliente (comparação sem diferenciar maiúsculas/minúsculas). */
     public List<Venda> listarVendasDoCliente(String nomeCliente) {
         List<Venda> doCliente = new ArrayList<>();
         for (Venda venda : vendasRegistradas) {

@@ -7,9 +7,7 @@ import javafx.scene.control.RadioButton;
 import javafx.scene.control.TextField;
 import model.Perfil;
 
-/*
-  Tela de criação de conta (Cadastro.fxml). Só lê os campos; as regras estão em ContaController.
-*/
+
 public class CadastroView {
 
     @FXML private TextField campoNome;

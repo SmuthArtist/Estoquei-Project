@@ -6,10 +6,9 @@ import model.Repositorio;
 
 import java.util.Optional;
 
-/**
- * Regras de cadastro e login. As contas ficam gravadas em arquivo (dados/contas.dat).
- * Não pode haver duas contas do mesmo tipo com o mesmo nome (evita ambiguidade no login).
- */
+
+ // Regras de cadastro e login. As contas ficam gravadas em arquivo (dados/contas.dat).
+
 public class ContaController {
 
     private final Repositorio<Conta, String> contas;
@@ -67,7 +66,6 @@ public class ContaController {
         return conta.get();
     }
 
-    /** Nomes das contas de clientes (para escolher o cliente ao registrar uma venda). */
     public java.util.List<String> listarNomesClientes() {
         java.util.List<String> nomes = new java.util.ArrayList<>();
         for (Conta conta : contas.listarTodos()) {

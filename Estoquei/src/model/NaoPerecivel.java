@@ -2,28 +2,13 @@ package model;
 
 public class NaoPerecivel extends Produto {
 
-    private int garantiaMeses; // Opcional (0 se não possuir garantia)
+    private int garantiaMeses; 
 
-    public NaoPerecivel(String codigo,
-                        String nome,
-                        double precoUnitario,
-                        double custo,
-                        int quantidade,
-                        int estoqueMinimo,
-                        Fornecedor fornecedor,
-                        Categoria categoria) {
+    public NaoPerecivel(String codigo, String nome, double precoUnitario, double custo, int quantidade, int estoqueMinimo, Fornecedor fornecedor, Categoria categoria) {
         this(codigo, nome, precoUnitario, custo, quantidade, estoqueMinimo, fornecedor, categoria, 0);
     }
 
-    public NaoPerecivel(String codigo,
-                        String nome,
-                        double precoUnitario,
-                        double custo,
-                        int quantidade,
-                        int estoqueMinimo,
-                        Fornecedor fornecedor,
-                        Categoria categoria,
-                        int garantiaMeses) {
+    public NaoPerecivel(String codigo, String nome, double precoUnitario, double custo, int quantidade, int estoqueMinimo, Fornecedor fornecedor, Categoria categoria, int garantiaMeses) {
         super(codigo, nome, precoUnitario, custo, quantidade, estoqueMinimo, fornecedor, categoria);
         setGarantiaMeses(garantiaMeses);
     }
@@ -44,12 +29,11 @@ public class NaoPerecivel extends Produto {
         this.garantiaMeses = garantiaMeses;
     }
 
-   // Em NaoPerecivel.java
-@Override
-public String toString() {
-    String infoGarantia = garantiaMeses > 0
-            ? " | Garantia: " + garantiaMeses + (garantiaMeses == 1 ? " mês" : " meses")
-            : " | Sem garantia";
-    return super.toString() + infoGarantia;
-}
+    @Override
+    public String toString() {
+        String infoGarantia = garantiaMeses > 0
+                ? " | Garantia: " + garantiaMeses + (garantiaMeses == 1 ? " mês" : " meses")
+                : " | Sem garantia";
+        return super.toString() + infoGarantia;
+    }
 }

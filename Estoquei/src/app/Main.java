@@ -21,10 +21,7 @@ import view.UtilView;
 
 import java.io.File;
 
-/*
-  Classe que roda o sistema: cria os controllers, liga um ao outro e abre a tela de login.
-  Os dados ficam gravados na pasta "dados" (apague-a para voltar aos dados de exemplo).
-*/
+
 public class Main extends Application {
 
     public static void main(String[] args) {
@@ -62,7 +59,7 @@ public class Main extends Application {
                 DadosDemonstracao.semearVendasDeHoje(vendas);
             }
 
-            stage.getIcons().add(new Image(Main.class.getResourceAsStream("/view/logo.png")));
+            stage.getIcons().add(new Image(Main.class.getResourceAsStream("/resources/images/logo.png")));
             Navegacao.iniciar(stage, contas, estoque, precos, fornecedores, relatorios, vendas);
             Navegacao.abrirLogin();
         } catch (RuntimeException e) {

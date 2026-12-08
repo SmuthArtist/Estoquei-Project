@@ -9,9 +9,7 @@ import javafx.scene.control.TextField;
 import javafx.util.StringConverter;
 import model.Produto;
 
-/*
-  Entrada de mercadoria: registra o que chegou dos fornecedores e aumenta o estoque.
-*/
+
 public class EntradaMercadoriaView {
 
     @FXML private ComboBox<Produto> cbProduto;
@@ -81,7 +79,6 @@ public class EntradaMercadoriaView {
         tabela.refresh();
     }
 
-    /** Clicar na logo volta para a tela inicial. */
     @FXML
     private void voltarInicio() {
         Navegacao.abrirInicio();

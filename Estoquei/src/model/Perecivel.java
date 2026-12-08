@@ -8,15 +8,7 @@ public class Perecivel extends Produto {
 
     private LocalDate dataValidade;
 
-    public Perecivel(String codigo,
-                     String nome,
-                     double precoUnitario,
-                     double custo,
-                     int quantidade,
-                     int estoqueMinimo,
-                     Fornecedor fornecedor,
-                     Categoria categoria,
-                     LocalDate dataValidade) {
+    public Perecivel(String codigo, String nome, double precoUnitario, double custo, int quantidade, int estoqueMinimo, Fornecedor fornecedor, Categoria categoria, LocalDate dataValidade) {
         super(codigo, nome, precoUnitario, custo, quantidade, estoqueMinimo, fornecedor, categoria);
         setDataValidade(dataValidade);
     }

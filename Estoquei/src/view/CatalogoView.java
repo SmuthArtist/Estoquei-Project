@@ -11,10 +11,7 @@ import model.Produto;
 
 import java.time.format.DateTimeFormatter;
 
-/*
-  Catálogo para o cliente: o que está disponível no mercado e o preço.
-  Não mostra custo nem a quantidade exata em estoque.
-*/
+
 public class CatalogoView {
 
     @FXML private TextField txtBusca;
@@ -57,7 +54,6 @@ public class CatalogoView {
         lblTotal.setText(String.valueOf(tabela.getItems().size()));
     }
 
-    /** Clicar na logo volta para a tela inicial. */
     @FXML
     private void voltarInicio() {
         Navegacao.abrirInicio();

@@ -23,7 +23,6 @@ import java.time.format.DateTimeFormatter;
 /*
   Troca de telas. Guarda a janela, os controllers e o usuário logado
   para que qualquer tela consiga abrir as outras.
-  As telas têm tamanho fixo (1280 x 800) e são reduzidas para caber na janela.
 */
 public class Navegacao {
 
@@ -44,9 +43,7 @@ public class Navegacao {
     private Navegacao() {
     }
 
-    /** Chamado uma vez pelo Main. */
-    public static void iniciar(Stage stage, ContaController c, EstoqueController e, PrecoController p,
-                               FornecedorController f, GeradorRelatorio r, VendaController v) {
+    public static void iniciar(Stage stage, ContaController c, EstoqueController e, PrecoController p, FornecedorController f, GeradorRelatorio r, VendaController v) {
         janela = stage;
         contas = c;
         estoque = e;
@@ -71,7 +68,7 @@ public class Navegacao {
         mostrar(loader.getRoot(), "white", "Estoquei - Criar conta");
     }
 
-    /** Guarda o usuário que entrou, ajusta as permissões e abre a tela inicial. */
+    // Guarda o usuário que entrou, ajusta as permissões e abre a tela inicial. 
     public static void entrar(Conta conta, String senha) {
         usuario = conta;
         senhaUsuario = senha;
@@ -136,7 +133,7 @@ public class Navegacao {
         mostrar(loader.getRoot(), "#ffb46c", "Estoquei - Relatórios");
     }
 
-    /** Somente o gerente cadastra produtos. */
+    // Somente o gerente cadastra produtos. 
     public static void abrirProdutos() {
         if (!permitido(Perfil.GERENTE)) {
             return;
@@ -147,7 +144,7 @@ public class Navegacao {
         mostrar(loader.getRoot(), "#ffb46c", "Estoquei - Produtos");
     }
 
-    /** Gerente e funcionário registram as vendas presenciais. */
+    // Gerente e funcionário registram as vendas presenciais. 
     public static void abrirRegistrarVenda() {
         if (!permitido(Perfil.GERENTE, Perfil.FUNCIONARIO)) {
             return;
@@ -158,7 +155,7 @@ public class Navegacao {
         mostrar(loader.getRoot(), "#ffb46c", "Estoquei - Registrar venda");
     }
 
-    /** Gerente e funcionário registram a chegada de mercadoria. */
+    // Gerente e funcionário registram a chegada de mercadoria. 
     public static void abrirEntradaMercadoria() {
         if (!permitido(Perfil.GERENTE, Perfil.FUNCIONARIO)) {
             return;
@@ -169,7 +166,7 @@ public class Navegacao {
         mostrar(loader.getRoot(), "#ffb46c", "Estoquei - Entrada de mercadoria");
     }
 
-    /** Somente o gerente cadastra fornecedores. */
+    // Somente o gerente cadastra fornecedores. 
     public static void abrirFornecedores() {
         if (!permitido(Perfil.GERENTE)) {
             return;
@@ -180,7 +177,7 @@ public class Navegacao {
         mostrar(loader.getRoot(), "#ffb46c", "Estoquei - Fornecedores");
     }
 
-    /** O cliente consulta o que está disponível no mercado. */
+    // O cliente consulta o que está disponível no mercado. 
     public static void abrirCatalogo() {
         if (!permitido(Perfil.CLIENTE)) {
             return;
@@ -191,7 +188,7 @@ public class Navegacao {
         mostrar(loader.getRoot(), "#ffb46c", "Estoquei - Produtos disponíveis");
     }
 
-    /** Gerente e funcionário veem as compras do mercado; o cliente vê só as dele. */
+    // Gerente e funcionário veem as compras do mercado; o cliente vê só as dele. 
     public static void abrirHistoricoCompras() {
         FXMLLoader loader = carregar("HistoricoCompras.fxml");
         HistoricoComprasView tela = loader.getController();
@@ -200,7 +197,7 @@ public class Navegacao {
         mostrar(loader.getRoot(), "#ffb46c", "Estoquei - Histórico de compras");
     }
 
-    /** Barreira de segurança: mesmo que alguém chame a tela, o perfil é conferido aqui. */
+    // Barreira de segurança: mesmo que alguém chame a tela, o perfil é conferido aqui. 
     private static boolean permitido(Perfil... perfis) {
         for (Perfil perfil : perfis) {
             if (usuario != null && usuario.getPerfil() == perfil) {
@@ -213,7 +210,7 @@ public class Navegacao {
 
     private static FXMLLoader carregar(String arquivo) {
         try {
-            FXMLLoader loader = new FXMLLoader(Navegacao.class.getResource("/view/" + arquivo));
+            FXMLLoader loader = new FXMLLoader(Navegacao.class.getResource("/resources/fxml/" + arquivo));
             loader.load();
             return loader;
         } catch (IOException e) {
@@ -221,7 +218,7 @@ public class Navegacao {
         }
     }
 
-    /** Coloca a tela na janela, reduzindo-a se a janela for menor que 1280 x 800. */
+    // Coloca a tela na janela, reduzindo-a se a janela for menor que 1280 x 800.
     private static void mostrar(Parent tela, String corDeFundo, String titulo) {
         StackPane raiz = new StackPane(new Group(tela));
         raiz.setStyle("-fx-background-color: " + corDeFundo + ";");

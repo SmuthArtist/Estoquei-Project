@@ -48,12 +48,12 @@ public class GeradorRelatorio {
         this.fatorExcesso = 2.5;
     }
 
-    /** Gera o relatório completo (todas as seções) em texto. */
+    // Gera o relatório completo (todas as seções) em texto. 
     public String gerar(String periodo, LocalDate ref) {
         return gerar(TipoRelatorio.COMPLETO, periodo, ref);
     }
 
-    /** Gera o relatório em texto, incluindo apenas a(s) seção(ões) do tipo escolhido. */
+    // Gera o relatório em texto, incluindo apenas a(s) seção(ões) do tipo escolhido. 
     public String gerar(TipoRelatorio tipoRelatorio, String periodo, LocalDate ref) {
         TipoRelatorio escolhido = (tipoRelatorio != null) ? tipoRelatorio : TipoRelatorio.COMPLETO;
         String tipo = normalizarPeriodo(periodo);
@@ -148,10 +148,9 @@ public class GeradorRelatorio {
         return sb.toString();
     }
 
-    /**
-     * Lista os itens de um relatório para exibir em tabela (tela de Relatórios).
-     * Usa os mesmos critérios do texto gerado por {@link #gerar(String, LocalDate)}.
-     */
+    
+    // Lista os itens de um relatório para exibir em tabela (tela de Relatórios).
+     
     public List<ItemRelatorio> listarItens(TipoRelatorio tipo, String periodo, LocalDate ref) {
         TipoRelatorio tipoSeguro = (tipo != null) ? tipo : TipoRelatorio.COMPLETO;
         LocalDate data = (ref != null) ? ref : LocalDate.now();
@@ -194,7 +193,7 @@ public class GeradorRelatorio {
         };
     }
 
-    /** Retorna {início, fim} do período em torno da data de referência. */
+    // Retorna {início, fim} do período em torno da data de referência. 
     private LocalDate[] intervalo(String periodoNormalizado, LocalDate data) {
         return switch (periodoNormalizado) {
             case "SEMANAL" -> new LocalDate[]{data.minusDays(6), data};
@@ -222,7 +221,7 @@ public class GeradorRelatorio {
         return vendidosPorCodigo;
     }
 
-    /** Em promoção: o produto tem política promocional própria ou a política geral é promocional. */
+    // Em promoção: o produto tem política promocional própria ou a política geral é promocional.
     private boolean estaEmPromocao(Produto p) {
         return p != null
                 && (p.getPoliticaDePreco() instanceof PrecoPromocional || politicaPromo instanceof PrecoPromocional);
@@ -247,11 +246,6 @@ public class GeradorRelatorio {
         return destino;
     }
 
-    /**
-     * Ordena uma lista usando Merge Sort.
-     *
-     * <p><b>Complexidade:</b> Tempo O(n log n) nos casos melhor, médio e pior; Espaço auxiliar O(n).</p>
-     */
     public <T> List<T> mergeSort(List<T> lista, Comparator<T> comp) {
         Objects.requireNonNull(comp, "O comparador não pode ser nulo.");
         if (lista == null || lista.size() <= 1) {
@@ -275,11 +269,6 @@ public class GeradorRelatorio {
         return res;
     }
 
-    /**
-     * Busca binária em uma lista de produtos previamente ordenada por código.
-     *
-     * <p><b>Complexidade:</b> Tempo O(log n) médio/pior caso, O(1) melhor caso; Espaço O(1).</p>
-     */
     public Produto buscaBinariaPorCodigo(List<Produto> ordenados, String codigo) {
         if (ordenados == null || ordenados.isEmpty() || codigo == null || codigo.isBlank()) {
             return null;

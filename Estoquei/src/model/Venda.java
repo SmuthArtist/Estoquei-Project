@@ -35,14 +35,11 @@ public class Venda implements Serializable {
         this.cliente = (cliente == null) ? "" : cliente.trim();
     }
 
-    /** Nome do cliente que comprou (vazio se não foi informado). */
     public String getCliente() {
         return cliente;
     }
 
-    /**
-    Adiciona um item já instanciado à venda.
-     */
+    
     public void adicionarItem(ItemVenda item) {
         if (item == null) {
             throw new IllegalArgumentException("O item de venda não pode ser nulo.");
@@ -50,10 +47,7 @@ public class Venda implements Serializable {
         this.itens.add(item);
     }
 
-    /**
-    Cria e adiciona um ItemVenda usando a política de preço atual do produto
-    (ou o preço unitário base caso não haja política definida).
-     */
+
     public void adicionarProduto(Produto produto, int quantidade) {
         if (produto == null) {
             throw new IllegalArgumentException("O produto não pode ser nulo.");
@@ -69,9 +63,6 @@ public class Venda implements Serializable {
         this.itens.add(item);
     }
 
-    /**
-    Cria e adiciona um ItemVenda usando uma política de preço informada explicitamente.
-     */
     public void adicionarProduto(Produto produto, int quantidade, PoliticaDePreco politica) {
         if (produto == null) {
             throw new IllegalArgumentException("O produto não pode ser nulo.");
@@ -90,9 +81,7 @@ public class Venda implements Serializable {
         return this.itens.remove(item);
     }
 
-    /**
-    Soma o subtotal de todos os itens da venda.
-     */
+
     public double getTotal() {
         double total = 0.0;
         for (ItemVenda item : itens) {
@@ -116,14 +105,10 @@ public class Venda implements Serializable {
         this.data = data;
     }
 
-    /**
-    Retorna uma visão não modificável para preservar a composição interna.
-     */
     public List<ItemVenda> getItens() {
         return Collections.unmodifiableList(itens);
     }
 
-    // Em Venda.java
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;

@@ -1,6 +1,5 @@
 package model;
 
-/** Tipos de usuário da tela de login. */
 public enum Perfil {
     GERENTE("Gerente"),
     FUNCIONARIO("Funcionário"),

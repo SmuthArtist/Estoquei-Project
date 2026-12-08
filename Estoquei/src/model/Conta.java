@@ -40,7 +40,7 @@ public class Conta implements Serializable {
         return senhaHash.equals(gerarHash(senha));
     }
 
-    /** Identifica a conta: o mesmo nome pode existir em tipos diferentes, mas não duas vezes no mesmo tipo. */
+    // Identifica a conta: o mesmo nome pode existir em tipos diferentes, mas não duas vezes no mesmo tipo. 
     public String getChave() {
         return chave(nome, perfil);
     }

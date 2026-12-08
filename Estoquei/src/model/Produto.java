@@ -16,14 +16,7 @@ public abstract class Produto implements Alertavel, Serializable {
     private Categoria categoria;
     private PoliticaDePreco politicaDePreco;
 
-    public Produto(String codigo,
-                   String nome,
-                   double precoUnitario,
-                   double custo,
-                   int quantidade,
-                   int estoqueMinimo,
-                   Fornecedor fornecedor,
-                   Categoria categoria) {
+    public Produto(String codigo, String nome, double precoUnitario, double custo, int quantidade, int estoqueMinimo, Fornecedor fornecedor, Categoria categoria) {
         if (codigo == null || codigo.isBlank()) {
             throw new IllegalArgumentException("O código do produto não pode ser vazio.");
         }
@@ -48,7 +41,6 @@ public abstract class Produto implements Alertavel, Serializable {
         setQuantidade(quantidade);
     }
 
-    // --- Implementação de Alertavel ---
 
     @Override
     public boolean precisaDeAlerta() {
@@ -64,7 +56,6 @@ public abstract class Produto implements Alertavel, Serializable {
         return "";
     }
 
-    // --- Métodos de Domínio ---
 
     public abstract String getTipoProduto();
 
@@ -99,7 +90,6 @@ public abstract class Produto implements Alertavel, Serializable {
         return this.quantidade < this.estoqueMinimo;
     }
 
-    // --- Getters e Setters com Validação ---
 
     public String getCodigo() {
         return codigo;

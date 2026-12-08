@@ -5,28 +5,24 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import model.Perfil;
 
-/*
-  Tela inicial: mostra os dados do usuário e o menu para as demais telas.
-  Ligada ao Inicio.fxml (fx:controller="view.InicioView").
-*/
+
 public class InicioView {
 
     @FXML private Label lblNome;
     @FXML private Label lblCadastro;
     @FXML private Label lblSenha;
     @FXML private Label lblGastoTotal;
-    @FXML private Button btnProdutos;     // só existem na tela de gerente/funcionário
+    @FXML private Button btnProdutos;     
     @FXML private Button btnFornecedores;
 
-    /** Preenche os campos do usuário. Chamar logo após o load() do FXML. */
     public void setUsuario(String nome, String cadastro, String senha, double gastoTotal) {
         lblNome.setText(nome);
         lblCadastro.setText(cadastro);
-        lblSenha.setText(senha); // para mascarar: "•".repeat(senha.length())
+        lblSenha.setText(senha); 
         lblGastoTotal.setText(UtilView.moeda(gastoTotal));
     }
 
-    /** Esconde o que o perfil não pode usar (cadastro de produtos é só do gerente). */
+    // Esconde o que o perfil não pode usar (cadastro de produtos é só do gerente). 
     public void setPerfil(Perfil perfil) {
         boolean gerente = (perfil == Perfil.GERENTE);
         for (Button botao : new Button[]{btnProdutos, btnFornecedores}) {

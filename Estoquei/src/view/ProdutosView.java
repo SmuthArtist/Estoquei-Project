@@ -18,12 +18,7 @@ import model.Produto;
 import java.util.ArrayList;
 import java.util.List;
 
-/*
-  Cadastro, edição e exclusão de produtos (somente gerente).
-  A tela lê os campos e entrega ao EstoqueController, que valida e grava.
-  Preço e quantidade não são editados aqui: o preço muda na tela de Preços
-  e a quantidade muda com as entradas de mercadoria e as vendas.
-*/
+
 public class ProdutosView {
 
     @FXML private TextField txtCodigo;
@@ -145,7 +140,7 @@ public class ProdutosView {
         }
     }
 
-    /** Limpa o formulário e volta ao modo "cadastrar produto novo". */
+    // Limpa o formulário e volta ao modo "cadastrar produto novo". 
     @FXML
     private void novo() {
         tabela.getSelectionModel().clearSelection();
@@ -228,7 +223,6 @@ public class ProdutosView {
         cbCategoria.getItems().addAll(categorias);
     }
 
-    /** Clicar na logo volta para a tela inicial. */
     @FXML
     private void voltarInicio() {
         Navegacao.abrirInicio();

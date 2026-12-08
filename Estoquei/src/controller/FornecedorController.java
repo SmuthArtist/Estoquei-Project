@@ -44,7 +44,7 @@ public class FornecedorController {
         fornecedoresPorCodigo.put(fornecedor.getCodigo().trim().toUpperCase(Locale.ROOT), fornecedor);
     }
 
-    /** Liga o arquivo de fornecedores: carrega os já gravados e passa a gravar os novos. */
+    // Liga o arquivo de fornecedores: carrega os já gravados e passa a gravar os novos. 
     public void setRepositorio(Repositorio<Fornecedor, String> repositorio) {
         this.fornecedorRepo = repositorio;
         for (Fornecedor f : repositorio.listarTodos()) {
@@ -52,11 +52,6 @@ public class FornecedorController {
         }
     }
 
-    /**
-     * Cadastra um fornecedor novo (o código é gerado automaticamente).
-     *
-     * @throws IllegalArgumentException se o nome estiver vazio ou já existir fornecedor com o mesmo nome
-     */
     public Fornecedor cadastrarFornecedor(String nome, String cnpj, String telefone, String email) {
         if (nome == null || nome.isBlank()) {
             throw new IllegalArgumentException("Informe o nome do fornecedor.");
