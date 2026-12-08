@@ -1,22 +1,17 @@
 ESTOQUEI - Sistema de Controle de Estoque e Vendas (Java + JavaFX)
 
 ESTRUTURA (MVC)
-  src/Main.java        inicia o sistema
-  src/model/           classes de dados e regras do domínio (Produto, Venda, Fornecedor...), exceções e gravação em arquivo
-  src/view/            classes das telas (*View.java), Navegacao e UtilView
-  src/controller/      regras do sistema (Estoque, Venda, Preço, Fornecedor, Relatório, Conta)
-  resources/fxml/      telas feitas no Scene Builder (.fxml)
-  resources/css/       estilos (estilo.css e login.css)
-  resources/images/    logos e ícones (.png)
-  dados/               criada ao executar: arquivos .dat com produtos, vendas, contas e fornecedores
+  src/Main.java     roda o sistema
+  src/model/        classes de dados e regras do domínio (Produto, Venda, Fornecedor...), exceções e gravação em arquivo
+  src/view/         telas: arquivos .fxml (Scene Builder), classes *View.java, estilo.css e imagens
+  src/controller/   regras do sistema (Estoque, Venda, Preço, Fornecedor, Relatório, Login)
 
 COMO RODAR
-  1. Abra a pasta "Estoquei" na IDE (IntelliJ/Eclipse/VS Code).
-  2. Marque "src" como Sources Root e "resources" como Resources Root.
-  3. Adicione a biblioteca JavaFX (jars da pasta lib do JavaFX SDK).
-  4. Em VM options da execução do Main:
+  1. Abra a pasta "Estoquei" na IDE (IntelliJ/Eclipse/VS Code) e marque "src" como pasta de código.
+  2. Adicione a biblioteca JavaFX (jars da pasta lib do JavaFX SDK).
+  3. Em VM options da execução do Main:
        --module-path "CAMINHO/javafx-sdk/lib" --add-modules javafx.controls,javafx.fxml
-  5. Execute Main.java (JDK 21 ou superior).
+  4. Execute Main.java. (Use JDK 21 ou superior.)
 
 CONTAS (gravadas em arquivo: pasta "dados")
   Contas de exemplo, senha 1234 em todas:
