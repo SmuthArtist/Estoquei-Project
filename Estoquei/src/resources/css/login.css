@@ -1,0 +1,35 @@
+/* Estoquei - tela de login (light mode) */
+.campo-login {
+    -fx-background-color: white;
+    -fx-background-radius: 30;
+    -fx-border-color: #ff746a;
+    -fx-border-width: 2;
+    -fx-border-radius: 30;
+    -fx-padding: 0 24 0 24;
+    -fx-font-size: 16px;
+    -fx-prompt-text-fill: #aaaaaa;
+}
+.campo-login:focused { -fx-border-color: #73e3f8; }
+
+.botao-entrar {
+    -fx-background-color: #ff746a;
+    -fx-background-radius: 30;
+    -fx-text-fill: white;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+.botao-entrar:hover { -fx-background-color: #f05a50; }
+
+.radio-button { -fx-font-size: 16px; }
+.radio-button:selected .dot { -fx-background-color: #ff746a; }
+.radio-button:selected .radio { -fx-border-color: #ff746a; }
+
+.botao-link {
+    -fx-background-color: transparent;
+    -fx-text-fill: #ff746a;
+    -fx-font-size: 16px;
+    -fx-underline: true;
+    -fx-cursor: hand;
+}
+.botao-link:hover { -fx-text-fill: #f05a50; }
